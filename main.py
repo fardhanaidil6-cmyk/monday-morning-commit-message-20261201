@@ -18,6 +18,11 @@ def main():
     text = LINE
     assert 1 <= len(text) <= 200, f"line is {len(text)} chars, must be 1-200"
     assert text.strip(), "line must not be only whitespace"
+    # Self-check: must read as a commit message about Monday's break.
+    assert text.startswith("fix(prod): "), "must open as a commit message"
+    assert "Monday" in text and "Friday" in text, "must name both days"
+    assert any(ch.isdigit() for ch in text), "must carry concrete numbers"
+    assert text.count(".") == 1 and text.endswith("."), "must be one sentence"
     os.makedirs("/output", exist_ok=True)
     path = "/output/entry.txt"
     with open(path, "w", encoding="utf-8") as f:
